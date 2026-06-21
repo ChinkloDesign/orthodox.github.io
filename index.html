@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthodox Quiz | Discover Your Faith</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#0A5C1F',       // Deep green from the quiz image
+                            greenLight: '#128230',
+                            greenDark: '#053811',
+                            red: '#7C1A1A',         // Red from the logo text
+                            blue: '#1C355E',        // Blue from the logo book
+                            paper: '#F7F7F5',       // Off-white canvas background
+                            paperDark: '#EBEBE8',
+                        },
+                        telegram: '#2AABEE'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        // Added 'Surgraphics' as primary font for Amharic elements
+                        serif: ['Surgraphics', 'Noto Serif Ethiopic', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(10, 92, 31, 0.08)',
+                        'green-glow': '0 0 20px rgba(10, 92, 31, 0.2)',
+                        'card-hover': '0 20px 40px rgba(0, 0, 0, 0.08), 0 0 15px rgba(10, 92, 31, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F7F7F5; }
+        ::-webkit-scrollbar-thumb { background: #0A5C1F; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #053811; }
+
+        /* Canvas Texture Background */
+        body {
+            background-color: #F7F7F5;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23000000' fill-opacity='0.03' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(247, 247, 245, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(10, 92, 31, 0.1);
+        }
+
+        .green-gradient {
+            background: linear-gradient(135deg, #128230 0%, #0A5C1F 100%);
+        }
+
+        /* Support for custom Amharic font definitions */
+        @font-face {
+            font-family: 'Surgraphics';
+            src: local('Surgraphics'), local('Surgraphics Regular');
+            font-weight: normal;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans antialiased selection:bg-brand-green selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 border-b border-brand-green/10 bg-brand-paper/80 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo matching the uploaded image -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <!-- Book Icon -->
+                <div class="relative w-8 h-10 bg-brand-blue rounded-sm flex items-center justify-center border-l-4 border-gray-300 shadow-sm group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-cross text-white text-xs"></i>
+                    <!-- Yellow Bookmark ribbon -->
+                    <div class="absolute top-0 left-1.5 w-1 h-3.5 bg-[#F1C40F]"></div>
+                </div>
+                <!-- Text -->
+                <div class="flex flex-col leading-none font-sans font-extrabold text-brand-red tracking-wide">
+                    <span class="text-[14px]">ORTHODOX</span>
+                    <span class="text-[14px]">QUIZ</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 items-center text-sm font-semibold tracking-wide text-gray-600">
+                <a href="#home" class="hover:text-brand-green transition-colors">Home</a>
+                <a href="#features" class="hover:text-brand-green transition-colors">Quizzes</a>
+                <a href="#youtube-feed" class="hover:text-brand-green transition-colors">New Videos</a>
+                <a href="#ebooks" class="hover:text-brand-green transition-colors">Premium E-Books</a>
+            </div>
+
+            <!-- CTA -->
+            <a href="#features" class="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-full border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white transition-all duration-300 text-sm font-bold tracking-wide shadow-sm hover:shadow-green-glow">
+                Sign In
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-brand-green text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Split Design inspired by green border image) -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <!-- Decorative Green Side Bar (Inspired by h 678.jpg) -->
+        <div class="absolute left-0 top-0 bottom-0 w-8 md:w-16 lg:w-32 bg-brand-green z-0 shadow-[10px_0_30px_rgba(10,92,31,0.2)]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 pl-14 md:pl-24 lg:pl-44 w-full relative z-10 flex flex-col lg:flex-row items-center gap-12">
+            
+            <!-- Content -->
+            <div class="flex-1 mt-10 lg:mt-0">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-green/10 mb-8 border border-brand-green/20 text-brand-green text-xs font-bold tracking-[0.2em] uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                    Test Your Knowledge
+                </div>
+                
+                <!-- Updated Amharic Main Title styled with Surgraphics font setting and underline removed -->
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif font-extrabold text-brand-green mb-3 leading-[1.2] tracking-tight">
+                    ኦርቶዶክሳዊ ጥያቄና መልስ
+                </h1>
+                
+                <!-- Subtitle with smaller font (Orthodox Quiz) -->
+                <p class="text-lg md:text-xl font-sans font-extrabold text-brand-red tracking-[0.15em] uppercase mb-10">
+                    Orthodox Quiz
+                </p>
+                
+                <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-xl font-medium leading-relaxed">
+                    Immerse yourself in the rich theology, history, and traditions of the Orthodox Church through our interactive quizzes and curated premium e-books.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-5 items-center">
+                    <!-- Start Quiz Button -->
+                    <button class="group relative px-10 py-4 green-gradient text-white font-bold text-lg rounded-full overflow-hidden shadow-green-glow hover:shadow-[0_0_30px_rgba(10,92,31,0.4)] transition-all duration-300 w-full sm:w-auto">
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                        <span class="relative z-10 flex items-center justify-center gap-3">
+                            Start Quiz 
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </button>
+                    
+                    <a href="#ebooks" class="group px-8 py-4 text-brand-green font-bold hover:text-brand-greenDark transition-colors flex items-center justify-center gap-3 w-full sm:w-auto">
+                        <i class="fa-solid fa-book-open text-brand-green/70 group-hover:text-brand-green transition-colors"></i>
+                        Explore E-Books
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visual Graphic / Mockup -->
+            <div class="flex-1 relative hidden md:block">
+                <!-- Abstract UI representation of the Quiz card -->
+                <div class="relative bg-white p-8 rounded-3xl shadow-soft border border-gray-100 transform rotate-2 hover:rotate-0 transition-transform duration-500 z-10">
+                    <div class="absolute -top-4 -right-4 w-16 h-16 bg-brand-green text-white font-bold text-2xl flex items-center justify-center rounded-full border-4 border-white shadow-lg">01</div>
+                    <div class="w-16 h-1 bg-brand-green/20 rounded-full mb-6"></div>
+                    <h3 class="text-3xl font-serif font-bold text-brand-green leading-snug mb-8 text-center">
+                        እግዚአብሔር ዓለማትን በስንት ቀናት ፈጥሮ አጠናቀቀ?
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="w-full py-4 px-6 rounded-2xl border-2 border-gray-100 flex items-center gap-4 bg-gray-50">
+                            <div class="w-8 h-8 rounded-full border-2 border-brand-green text-brand-green flex items-center justify-center font-bold">ሀ</div>
+                            <span class="text-xl font-serif font-bold text-gray-800">በ6 ቀናት</span>
+                        </div>
+                        <div class="w-full py-4 px-6 rounded-2xl border-2 border-brand-green bg-brand-green/5 flex items-center gap-4 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-brand-green/10"></div>
+                            <div class="w-8 h-8 rounded-full bg-brand-green text-white flex items-center justify-center font-bold relative z-10">ለ</div>
+                            <span class="text-xl font-serif font-bold text-brand-green relative z-10">በ7 ቀናት</span>
+                            <i class="fa-solid fa-check-circle text-brand-green absolute right-6 text-xl relative z-10"></i>
+                        </div>
+                        <div class="w-full py-4 px-6 rounded-2xl border-2 border-gray-100 flex items-center gap-4 bg-gray-50">
+                            <div class="w-8 h-8 rounded-full border-2 border-brand-green text-brand-green flex items-center justify-center font-bold">ሐ</div>
+                            <span class="text-xl font-serif font-bold text-gray-800">በ8 ቀናት</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Background decoration block -->
+                <div class="absolute inset-0 bg-brand-green/5 rounded-3xl transform -rotate-6 scale-105 -z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Features -->
+    <section id="features" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 hover:border-brand-green/30 transition-all hover:shadow-soft group relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-green transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-paperDark flex items-center justify-center mb-6 group-hover:bg-brand-green transition-colors duration-300">
+                        <i class="fa-solid fa-brain text-brand-green group-hover:text-white text-xl transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Challenging Quizzes</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed font-medium">Test your understanding of theology, saints, and history with our adaptive quiz engine.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 hover:border-brand-green/30 transition-all hover:shadow-soft group relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-green transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-paperDark flex items-center justify-center mb-6 group-hover:bg-brand-green transition-colors duration-300">
+                        <i class="fa-solid fa-book-bible text-brand-green group-hover:text-white text-xl transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Premium Library</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed font-medium">Access beautifully formatted, rare, and essential Orthodox texts and commentaries.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 hover:border-brand-green/30 transition-all hover:shadow-soft group relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-green transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-paperDark flex items-center justify-center mb-6 group-hover:bg-brand-green transition-colors duration-300">
+                        <i class="fa-solid fa-ranking-star text-brand-green group-hover:text-white text-xl transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Track Progress</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed font-medium">Earn badges, climb the global leaderboard, and track your spiritual learning journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: YouTube Thumbnail Showcase (Middle of the Website) -->
+    <section id="youtube-feed" class="py-24 bg-brand-paperDark relative z-10 border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-16">
+                <!-- Surgraphics Amharic Font Class applied -->
+                <span class="text-brand-red font-bold tracking-[0.2em] uppercase text-xs mb-3 block">YouTube Tutorials</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-extrabold text-gray-900 mb-6">የቪዲዮ ጥያቄዎችና ትምህርቶች</h2>
+                <div class="w-24 h-1.5 bg-brand-green mx-auto mb-6 rounded-full"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg font-medium">Stay updated with our newest weekly video uploads, visual quizzes, and deep-dive theological teachings.</p>
+            </div>
+
+            <!-- YouTube Videos Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Video 1 -->
+                <a href="https://youtube.com/watch?v=video_id_1" target="_blank" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover border border-gray-100 transition-all duration-300 flex flex-col h-full">
+                    <div class="relative aspect-video w-full overflow-hidden bg-gray-900">
+                        <!-- Simulated modern YouTube Thumbnail image -->
+                        <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="YouTube Thumbnail">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-colors duration-300 flex items-center justify-center">
+                            <!-- Play button overlay -->
+                            <div class="w-16 h-16 rounded-full bg-brand-red/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-play text-xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-1 rounded text-xs text-white font-bold">12:45</div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-brand-green text-xs font-bold uppercase tracking-wider">የቤተክርስቲያን ታሪክ</span>
+                            <!-- Surgraphics header -->
+                            <h3 class="text-xl font-serif font-bold text-gray-900 mt-2 line-clamp-2 leading-snug group-hover:text-brand-green transition-colors">የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ታሪክ - ክፍል ፩</h3>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-500 font-semibold">
+                            <span><i class="fa-solid fa-eye mr-1"></i> 2.4K views</span>
+                            <span><i class="fa-solid fa-clock mr-1"></i> 2 days ago</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Video 2 -->
+                <a href="https://youtube.com/watch?v=video_id_2" target="_blank" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover border border-gray-100 transition-all duration-300 flex flex-col h-full">
+                    <div class="relative aspect-video w-full overflow-hidden bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1548624143-69024f2b3e8a?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="YouTube Thumbnail">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-colors duration-300 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-brand-red/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-play text-xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-1 rounded text-xs text-white font-bold">18:12</div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-brand-green text-xs font-bold uppercase tracking-wider">የትርጓሜ ትምህርት</span>
+                            <h3 class="text-xl font-serif font-bold text-gray-900 mt-2 line-clamp-2 leading-snug group-hover:text-brand-green transition-colors">ስለምስጢረ ሥጋዌ የተሰጠ ሰፊ ትንታኔ</h3>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-500 font-semibold">
+                            <span><i class="fa-solid fa-eye mr-1"></i> 1.8K views</span>
+                            <span><i class="fa-solid fa-clock mr-1"></i> 5 days ago</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Video 3 -->
+                <a href="https://youtube.com/watch?v=video_id_3" target="_blank" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover border border-gray-100 transition-all duration-300 flex flex-col h-full">
+                    <div class="relative aspect-video w-full overflow-hidden bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="YouTube Thumbnail">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-colors duration-300 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-brand-red/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-play text-xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-1 rounded text-xs text-white font-bold">15:30</div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-brand-green text-xs font-bold uppercase tracking-wider">የቅዱሳን ታሪክ</span>
+                            <h3 class="text-xl font-serif font-bold text-gray-900 mt-2 line-clamp-2 leading-snug group-hover:text-brand-green transition-colors">የጻድቁ አቡነ ተክለ ሃይማኖት ገድልና ተአምራት</h3>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-500 font-semibold">
+                            <span><i class="fa-solid fa-eye mr-1"></i> 4.1K views</span>
+                            <span><i class="fa-solid fa-clock mr-1"></i> 1 week ago</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- YouTube CTA Button -->
+            <div class="mt-12 text-center">
+                <a href="https://youtube.com" target="_blank" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#FF0000] hover:bg-[#D00000] text-white font-extrabold shadow-md transition-colors duration-300">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                    Subscribe on YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium E-Books Section -->
+    <section id="ebooks" class="py-32 bg-white relative z-10">
+        
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-20">
+                <span class="text-brand-red font-bold tracking-[0.2em] uppercase text-xs mb-3 block">Digital Library</span>
+                <h2 class="text-4xl md:text-5xl font-sans font-extrabold text-gray-900 mb-6">Premium <span class="text-brand-green">E-Books</span></h2>
+                <div class="w-24 h-1.5 bg-brand-green mx-auto mb-6 rounded-full"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg font-medium">Deepen your spiritual journey with our exclusive collection of high-quality theological writings and historical texts.</p>
+            </div>
+
+            <!-- E-Books Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Book Card 1 -->
+                <div class="bg-brand-paper rounded-3xl p-5 hover:-translate-y-3 transition-all duration-500 hover:shadow-card-hover group flex flex-col h-full border border-gray-200">
+                    <div class="relative h-80 mb-6 rounded-2xl overflow-hidden shadow-md">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="The Philokalia">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-brand-green font-extrabold px-3 py-1.5 rounded-lg shadow-sm text-sm">
+                            $14.99
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="inline-block bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full mb-2">Theology</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow px-2">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-green transition-colors">The Philokalia: Vol 1</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed line-clamp-3 font-medium">A profound collection of texts written between the 4th and 15th centuries by spiritual masters of the Orthodox Christian tradition, focusing on the practice of inner prayer.</p>
+                    </div>
+                    <!-- Telegram Buy Button -->
+                    <a href="#" class="mt-auto w-full group/btn relative overflow-hidden rounded-xl bg-telegram/10 border border-telegram/20 text-telegram font-bold py-3.5 flex items-center justify-center gap-2 hover:bg-telegram hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                        <span class="relative z-10">Buy on Telegram</span>
+                    </a>
+                </div>
+
+                <!-- Book Card 2 -->
+                <div class="bg-brand-paper rounded-3xl p-5 hover:-translate-y-3 transition-all duration-500 hover:shadow-card-hover group flex flex-col h-full border border-gray-200">
+                    <div class="relative h-80 mb-6 rounded-2xl overflow-hidden shadow-md">
+                        <img src="https://images.unsplash.com/photo-1585862705497-bfa6498a4623?q=80&w=1935&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Way of a Pilgrim">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-brand-green font-extrabold px-3 py-1.5 rounded-lg shadow-sm text-sm">
+                            $9.99
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="inline-block bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full mb-2">Spirituality</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow px-2">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-green transition-colors">Way of a Pilgrim</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed line-clamp-3 font-medium">The classic Russian spiritual text documenting an unnamed pilgrim's journey across Russia as he seeks to learn the meaning of the Apostle Paul's words to "pray without ceasing."</p>
+                    </div>
+                    <a href="#" class="mt-auto w-full group/btn relative overflow-hidden rounded-xl bg-telegram/10 border border-telegram/20 text-telegram font-bold py-3.5 flex items-center justify-center gap-2 hover:bg-telegram hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                        <span class="relative z-10">Buy on Telegram</span>
+                    </a>
+                </div>
+
+                <!-- Book Card 3 -->
+                <div class="bg-brand-paper rounded-3xl p-5 hover:-translate-y-3 transition-all duration-500 hover:shadow-card-hover group flex flex-col h-full border border-gray-200">
+                    <div class="relative h-80 mb-6 rounded-2xl overflow-hidden shadow-md">
+                        <img src="https://images.unsplash.com/photo-1614710153835-15a3bb6e902b?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Orthodox Dogmatic Theology">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-brand-green font-extrabold px-3 py-1.5 rounded-lg shadow-sm text-sm">
+                            $19.99
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="inline-block bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full mb-2">History</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow px-2">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-brand-green transition-colors">Dogmatic Theology</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed line-clamp-3 font-medium">A comprehensive guide to the essential teachings and dogmas of the Eastern Orthodox Church, meticulously crafted by Protopresbyter Michael Pomazansky.</p>
+                    </div>
+                    <a href="#" class="mt-auto w-full group/btn relative overflow-hidden rounded-xl bg-telegram/10 border border-telegram/20 text-telegram font-bold py-3.5 flex items-center justify-center gap-2 hover:bg-telegram hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                        <span class="relative z-10">Buy on Telegram</span>
+                    </a>
+                </div>
+
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="#" class="inline-flex items-center gap-2 text-brand-green hover:text-brand-greenDark font-bold transition-colors border-b-2 border-brand-green/30 hover:border-brand-green pb-1">
+                    View Complete Catalog <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Store Platforms -->
+    <section id="community" class="py-24 bg-brand-paperDark relative z-10 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-16">
+                <span class="text-brand-red font-bold tracking-[0.2em] uppercase text-xs mb-3 block">Connect With Us</span>
+                <h2 class="text-4xl md:text-5xl font-sans font-extrabold text-gray-900 mb-6">Join Our <span class="text-brand-green">Community</span></h2>
+                <div class="w-24 h-1.5 bg-brand-green mx-auto mb-6 rounded-full"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg font-medium">Follow us across our platforms for daily inspiration, video quizzes, and visit our store to purchase complete e-books.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- TikTok Card -->
+                <a href="https://tiktok.com" target="_blank" class="group relative block rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover transition-all duration-500 border border-gray-200 bg-white">
+                    <div class="relative h-80">
+                        <!-- Replace with your actual TikTok screenshot -->
+                        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="TikTok Profile">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10 group-hover:bg-black/40 transition-colors duration-300"></div>
+
+                        <div class="absolute top-4 left-4 w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 text-white">
+                            <i class="fa-brands fa-tiktok text-xl"></i>
+                        </div>
+
+                        <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md text-gray-900 font-extrabold px-3 py-1.5 rounded-full text-xs shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-users text-brand-green"></i> 50K+
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <h3 class="font-bold text-xl mb-1 group-hover:text-brand-green transition-colors">TikTok</h3>
+                            <p class="text-sm text-gray-300 flex items-center gap-2 font-medium">
+                                Watch Short Quizzes 
+                                <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- YouTube Card -->
+                <a href="https://youtube.com" target="_blank" class="group relative block rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover transition-all duration-500 border border-gray-200 bg-white">
+                    <div class="relative h-80">
+                        <!-- Replace with your actual YouTube screenshot -->
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="YouTube Channel">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10 group-hover:bg-black/40 transition-colors duration-300"></div>
+
+                        <div class="absolute top-4 left-4 w-10 h-10 bg-[#FF0000]/80 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 text-white">
+                            <i class="fa-brands fa-youtube text-xl"></i>
+                        </div>
+
+                        <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md text-gray-900 font-extrabold px-3 py-1.5 rounded-full text-xs shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-users text-brand-red"></i> 12K+
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <h3 class="font-bold text-xl mb-1 group-hover:text-brand-green transition-colors">YouTube</h3>
+                            <p class="text-sm text-gray-300 flex items-center gap-2 font-medium">
+                                Full Video Lessons 
+                                <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram Card -->
+                <a href="https://instagram.com" target="_blank" class="group relative block rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover transition-all duration-500 border border-gray-200 bg-white">
+                    <div class="relative h-80">
+                        <!-- Replace with your actual Instagram screenshot -->
+                        <img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Instagram Profile">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10 group-hover:bg-black/40 transition-colors duration-300"></div>
+
+                        <div class="absolute top-4 left-4 w-10 h-10 bg-gradient-to-tr from-[#fd5949] to-[#d6249f] backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 text-white">
+                            <i class="fa-brands fa-instagram text-xl"></i>
+                        </div>
+
+                        <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md text-gray-900 font-extrabold px-3 py-1.5 rounded-full text-xs shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-users text-[#d6249f]"></i> 25K+
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <h3 class="font-bold text-xl mb-1 group-hover:text-brand-green transition-colors">Instagram</h3>
+                            <p class="text-sm text-gray-300 flex items-center gap-2 font-medium">
+                                Daily Inspirations 
+                                <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Ye-Buna Store Card -->
+                <a href="https://your-yebuna-link.com" target="_blank" class="group relative block rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover transition-all duration-500 border-2 border-brand-green/30 bg-brand-green">
+                    <div class="relative h-80">
+                        <!-- Replace with your actual Ye-Buna Store screenshot -->
+                        <img src="https://images.unsplash.com/photo-1555448248-2571daf6344b?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60 mix-blend-overlay" alt="Ye-Buna Store">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-greenDark via-brand-green/80 to-transparent group-hover:bg-brand-greenDark/60 transition-colors duration-300"></div>
+
+                        <div class="absolute top-4 left-4 w-10 h-10 bg-white backdrop-blur-md rounded-full flex items-center justify-center shadow-md text-brand-green">
+                            <i class="fa-solid fa-store text-lg"></i>
+                        </div>
+
+                        <div class="absolute top-4 right-4 bg-brand-red backdrop-blur-md text-white font-extrabold px-3 py-1.5 rounded-full text-xs shadow-sm flex items-center gap-1 border border-white/20">
+                            Digital Store
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-white text-center">
+                            <div class="w-12 h-1 bg-white/30 rounded-full mx-auto mb-3"></div>
+                            <h3 class="font-extrabold text-2xl mb-1">Ye-Buna Store</h3>
+                            <p class="text-sm text-brand-paper flex items-center justify-center gap-2 font-semibold">
+                                Shop All E-Books
+                                <i class="fa-solid fa-external-link-alt text-[10px] transform group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform"></i>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <!-- Logo Footer -->
+                <a href="#" class="flex items-center gap-2.5 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
+                    <div class="relative w-8 h-10 bg-brand-blue rounded-sm flex items-center justify-center border-l-4 border-gray-300">
+                        <i class="fa-solid fa-cross text-white text-xs"></i>
+                        <div class="absolute top-0 left-1.5 w-1 h-3.5 bg-[#F1C40F]"></div>
+                    </div>
+                    <div class="flex flex-col leading-none font-sans font-extrabold text-white tracking-wide">
+                        <span class="text-[14px]">ORTHODOX</span>
+                        <span class="text-[14px]">QUIZ</span>
+                    </div>
+                </a>
+                
+                <!-- Socials (TikTok Added alongside Telegram, YouTube, Instagram) -->
+                <div class="flex space-x-5">
+                    <a href="https://telegram.org" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-green hover:text-white transition-all">
+                        <i class="fa-brands fa-telegram text-lg"></i>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-green hover:text-white transition-all">
+                        <i class="fa-brands fa-tiktok text-lg"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-green hover:text-white transition-all">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-green hover:text-white transition-all">
+                        <i class="fa-brands fa-youtube text-lg"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-medium">
+                <p>&copy; 2026 Orthodox Quiz. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple Script for Navbar effect on scroll -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-brand-paper/80', 'bg-brand-paper/95');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-brand-paper/95', 'bg-brand-paper/80');
+            }
+        });
+    </script>
+</body>
+</html>
